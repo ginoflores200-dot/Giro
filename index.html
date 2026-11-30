@@ -1,383 +1,166 @@
 <!DOCTYPE html>
-<html lang="es" class="scroll-smooth">
+<html lang="es">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Academia de Barbería GIRO | Tegucigalpa, Honduras</title>
-    <!-- Tailwind CSS CDN -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <!-- FontAwesome Icons -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <!-- Google Fonts: Inter & Outfit -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Outfit:wght@400;600;700;800;900&display=swap" rel="stylesheet">
-
-    <script>
-        tailwind.config = {
-            darkMode: 'class',
-            theme: {
-                extend: {
-                    fontFamily: {
-                        sans: ['Inter', 'sans-serif'],
-                        display: ['Outfit', 'sans-serif'],
-                    },
-                    colors: {
-                        darkBg: '#08080a',
-                        darkCard: '#121318',
-                        darkBorder: '#262833',
-                        giroYellow: '#f1c40f',
-                        giroYellowHover: '#d4ac0d'
-                    },
-                    backgroundImage: {
-                        'logo-gradient': 'linear-gradient(90deg, #ff007f, #7f00ff, #00f2fe, #00ff87, #f1c40f)',
-                    }
-                }
-            }
-        }
-    </script>
-
-    <style>
-        .text-glow {
-            text-shadow: 0 0 20px rgba(0, 242, 254, 0.4);
-        }
-        .logo-glow {
-            filter: drop-shadow(0 0 10px rgba(0, 242, 254, 0.6));
-        }
-        .card-border-glow:hover {
-            border-color: rgba(241, 196, 15, 0.5);
-            box-shadow: 0 0 25px rgba(241, 196, 15, 0.15);
-        }
-        .giro-logo-circle {
-            background: radial-gradient(circle, #0d0e12 0%, #000000 100%);
-            border: 2px solid rgba(255, 255, 255, 0.15);
-            box-shadow: inset 0 0 15px rgba(0, 0, 0, 0.8), 0 0 20px rgba(0, 242, 254, 0.2);
-        }
-        .yellow-accent-border {
-            border-left: 4px solid #f1c40f;
-        }
-    </style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Giro — Reserva tu Cita de Barbería</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: #f4f4f5;
+      color: #09090b;
+    }
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-fade {
+      animation: fadeIn 0.25s ease-out forwards;
+    }
+  </style>
 </head>
-<body class="bg-darkBg text-slate-100 font-sans antialiased selection:bg-amber-400 selection:text-black">
+<body class="min-h-screen flex flex-col selection:bg-yellow-400 selection:text-black">
 
-    <!-- Header / Navbar -->
-    <header class="fixed top-0 left-0 right-0 z-50 bg-darkBg/90 backdrop-blur-md border-b border-darkBorder">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
-            <!-- Logo GIRO -->
-            <a href="#" class="flex items-center gap-3 group">
-                <div class="w-12 h-12 rounded-full giro-logo-circle flex flex-col items-center justify-center p-1 relative overflow-hidden group-hover:scale-105 transition-transform text-center">
-                    <span class="font-display font-black text-xs tracking-tighter bg-clip-text text-transparent bg-logo-gradient logo-glow leading-none">GIRO</span>
-                    <span class="text-[6px] text-white tracking-tighter uppercase block font-medium mt-0.5">Experience the Turn</span>
-                </div>
-                <div>
-                    <span class="font-display font-black text-2xl tracking-wider text-white block leading-none">GIRO</span>
-                    <span class="text-[10px] text-slate-400 tracking-widest uppercase block font-semibold mt-1">ACADEMIA DE BARBERÍA</span>
-                </div>
-            </a>
+  <!-- Top Navigation Bar -->
+  <header class="sticky top-0 z-40 bg-[#0A0A0A] border-b border-zinc-800 shadow-md">
+    <div class="max-w-3xl mx-auto px-4 h-16 flex items-center justify-between gap-2">
+      <div class="flex items-center gap-3 min-w-0">
+        <div id="header-logo-box" class="w-10 h-10 rounded-xl bg-yellow-400 text-black flex items-center justify-center shadow-sm shrink-0 overflow-hidden border border-yellow-400/50">
+          <i data-lucide="scissors" class="w-5 h-5"></i>
+        </div>
+        <div class="min-w-0">
+          <div class="flex items-center gap-2">
+            <h1 id="header-brand-name" class="font-extrabold text-white text-lg tracking-tight leading-none truncate">Giro</h1>
+            <span class="hidden sm:inline-flex items-center gap-1 text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-yellow-400 text-black">
+              Online
+            </span>
+          </div>
+          <p id="header-brand-tagline" class="text-[11px] text-zinc-400 mt-1 truncate">Reserva tu cita en segundos</p>
+        </div>
+      </div>
 
-            <!-- Desktop Nav -->
-            <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-slate-300">
-                <a href="#por-que-giro" class="hover:text-amber-400 transition-colors">¿Por qué GIRO?</a>
-                <a href="#cursos" class="hover:text-amber-400 transition-colors">Planes y Cursos</a>
-                <a href="#detalles" class="hover:text-amber-400 transition-colors">Horarios y Sede</a>
-                <a href="#inscripcion" class="hover:text-amber-400 transition-colors">Inscripción</a>
-            </nav>
+      <!-- View Switcher -->
+      <div class="bg-zinc-900 p-1 rounded-xl flex items-center border border-zinc-800 shrink-0">
+        <button id="tab-client" onclick="switchView('client')" class="px-3 py-1.5 rounded-lg text-xs font-extrabold transition-all bg-yellow-400 text-black shadow-sm flex items-center gap-1.5">
+          <i data-lucide="calendar-plus" class="w-3.5 h-3.5"></i>
+          <span>Reservar</span>
+        </button>
+        <button id="tab-admin" onclick="switchView('admin')" class="px-3 py-1.5 rounded-lg text-xs font-bold transition-all text-zinc-400 hover:text-white flex items-center gap-1.5">
+          <i data-lucide="sliders-horizontal" class="w-3.5 h-3.5"></i>
+          <span>Panel Giro</span>
+          <span id="admin-badge" class="hidden bg-yellow-400 text-black text-[10px] font-extrabold px-1.5 py-0.2 rounded-full">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
 
-            <!-- CTA Button Navbar -->
-            <div class="hidden sm:flex items-center gap-4">
-                <a href="https://wa.me/50492741775?text=Hola,%20deseo%20información%20sobre%20los%20cursos%20de%20la%20Academia%20GIRO" target="_blank" class="bg-giroYellow hover:bg-giroYellowHover text-black font-extrabold text-sm px-5 py-2.5 rounded-full hover:shadow-[0_0_20px_rgba(241,196,15,0.4)] transition-all transform hover:-translate-y-0.5">
-                    <i class="fab font-bold fa-whatsapp text-base mr-1.5"></i> Inscribirme
-                </a>
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 hidden bg-[#0A0A0A] text-white border border-zinc-800 text-xs font-semibold px-4 py-3 rounded-xl shadow-xl flex items-center gap-2.5 animate-fade max-w-[90vw]">
+    <span class="w-2 h-2 rounded-full bg-yellow-400 shrink-0"></span>
+    <span id="toast-msg">Acción completada</span>
+  </div>
+
+  <!-- Main Container -->
+  <main class="flex-1 max-w-3xl w-full mx-auto px-4 py-6 pb-28">
+
+    <!-- ==================== CLIENT VIEW ==================== -->
+    <section id="view-client" class="space-y-6 animate-fade">
+      
+      <!-- Brand Profile Card -->
+      <div class="bg-[#0A0A0A] rounded-2xl p-5 border border-zinc-800 shadow-md flex flex-col sm:flex-row sm:items-center justify-between gap-4 text-white">
+        <div class="flex items-center gap-4">
+          <div id="hero-logo-box" class="w-16 h-16 rounded-2xl bg-zinc-900 border-2 border-yellow-400 flex items-center justify-center shrink-0 overflow-hidden shadow-inner">
+            <i data-lucide="scissors" class="w-7 h-7 text-yellow-400"></i>
+          </div>
+          <div class="space-y-1">
+            <div class="flex items-center gap-2 flex-wrap">
+              <h2 id="hero-shop-name" class="text-xl font-extrabold text-white tracking-tight">Giro</h2>
+              <span class="text-[11px] font-extrabold text-black bg-yellow-400 px-2.5 py-0.5 rounded-full">Agenda Abierta</span>
             </div>
+            <p id="hero-shop-bio" class="text-xs sm:text-sm text-zinc-400">Cortes formales, diseño de barba, colorimetría, keratina y atención a domicilio.</p>
+          </div>
+        </div>
+        <div class="flex items-center gap-2 text-xs text-zinc-300 bg-zinc-900 px-3.5 py-2.5 rounded-xl border border-zinc-800 shrink-0 self-start sm:self-center">
+          <i data-lucide="clock" class="w-4 h-4 text-yellow-400"></i>
+          <span id="hero-hours" class="font-bold">8:00 AM - 5:00 PM</span>
+        </div>
+      </div>
 
-            <!-- Mobile Menu Toggle -->
-            <button id="mobileMenuBtn" class="md:hidden text-slate-300 hover:text-white text-2xl focus:outline-none">
-                <i class="fa-solid fa-bars" id="menuIcon"></i>
-            </button>
+      <!-- Progress Stepper -->
+      <div id="booking-stepper" class="bg-white rounded-2xl p-3 border border-zinc-200 shadow-sm flex items-center justify-between text-xs font-bold">
+        <button onclick="goToStep(1)" id="step-ind-1" class="flex-1 flex items-center justify-center gap-2 py-2 rounded-xl bg-[#0A0A0A] text-yellow-400 transition-all">
+          <span class="w-5 h-5 rounded-full bg-yellow-400 text-black flex items-center justify-center text-[11px] font-extrabold">1</span>
+          <span>Servicios</span>
+        </button>
+        <i data-lucide="chevron-right" class="w-4 h-4 text-zinc-300 shrink-0"></i>
+        <button onclick="goToStep(2)" id="step-ind-2" class="flex-1 flex items-center justify-center gap-2 py-2 rounded-xl text-zinc-400 transition-all">
+          <span class="w-5 h-5 rounded-full bg-zinc-100 text-zinc-500 flex items-center justify-center text-[11px] font-extrabold">2</span>
+          <span>Fecha y Hora</span>
+        </button>
+        <i data-lucide="chevron-right" class="w-4 h-4 text-zinc-300 shrink-0"></i>
+        <button onclick="goToStep(3)" id="step-ind-3" class="flex-1 flex items-center justify-center gap-2 py-2 rounded-xl text-zinc-400 transition-all">
+          <span class="w-5 h-5 rounded-full bg-zinc-100 text-zinc-500 flex items-center justify-center text-[11px] font-extrabold">3</span>
+          <span>Confirmar</span>
+        </button>
+      </div>
+
+      <!-- STEP 1: SERVICE SELECTION -->
+      <div id="client-step-1" class="space-y-4 animate-fade">
+        <div class="flex items-center justify-between">
+          <h3 class="text-base font-extrabold text-zinc-900">Elige uno o más servicios</h3>
+          <span class="text-xs font-medium text-zinc-500">Calculamos tu tiempo automáticamente</span>
+        </div>
+        <div id="services-list" class="grid grid-cols-1 gap-3">
+          <!-- Rendered dynamically -->
+        </div>
+      </div>
+
+      <!-- STEP 2: DATE & TIME SELECTION -->
+      <div id="client-step-2" class="hidden space-y-5 animate-fade">
+        <div class="flex items-center justify-between">
+          <button onclick="goToStep(1)" class="text-xs font-bold text-zinc-700 hover:text-black flex items-center gap-1 bg-white px-3 py-1.5 rounded-lg border border-zinc-200">
+            <i data-lucide="arrow-left" class="w-3.5 h-3.5"></i> Cambiar servicios
+          </button>
+          <span id="step2-duration-pill" class="text-xs font-extrabold bg-[#0A0A0A] text-yellow-400 px-3 py-1 rounded-full">
+            Duración: 40 min
+          </span>
         </div>
 
-        <!-- Mobile Nav Drawer -->
-        <div id="mobileMenu" class="hidden md:hidden bg-darkCard border-b border-darkBorder px-6 py-6 space-y-4">
-            <a href="#por-que-giro" class="mobile-link block text-slate-200 font-medium hover:text-amber-400">¿Por qué GIRO?</a>
-            <a href="#cursos" class="mobile-link block text-slate-200 font-medium hover:text-amber-400">Planes y Cursos</a>
-            <a href="#detalles" class="mobile-link block text-slate-200 font-medium hover:text-amber-400">Horarios y Sede</a>
-            <a href="#inscripcion" class="mobile-link block text-slate-200 font-medium hover:text-amber-400">Inscripción</a>
-            <a href="https://wa.me/50492741775?text=Hola,%20deseo%20información%20sobre%20los%20cursos%20de%20la%20Academia%20GIRO" target="_blank" class="block w-full text-center bg-giroYellow text-black font-bold text-sm py-3 rounded-full mt-4">
-                <i class="fab fa-whatsapp mr-2"></i> Contactar por WhatsApp
-            </a>
+        <!-- Horizontal Date Picker -->
+        <div class="bg-white rounded-2xl p-4 border border-zinc-200 shadow-sm space-y-3">
+          <div class="flex items-center justify-between">
+            <h3 class="text-sm font-extrabold text-zinc-900">1. Selecciona el día</h3>
+            <span id="selected-month-label" class="text-xs font-bold text-zinc-500 capitalize"></span>
+          </div>
+          <div id="date-strip" class="flex gap-2.5 overflow-x-auto no-scrollbar pb-1">
+            <!-- Rendered dynamically -->
+          </div>
         </div>
-    </header>
 
-    <!-- HERO SECTION -->
-    <section class="relative pt-32 pb-20 md:pt-44 md:pb-32 overflow-hidden bg-gradient-to-b from-darkBg via-darkCard/40 to-darkBg">
-        <div class="absolute top-1/4 left-1/2 -translate-x-1/2 w-[600px] h-[300px] bg-amber-500/10 blur-[140px] rounded-full pointer-events-none"></div>
-
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center">
-            
-            <div class="flex flex-wrap items-center justify-center gap-3 mb-6">
-                <span class="inline-flex items-center gap-2 bg-slate-900/80 border border-amber-400/40 text-amber-400 text-xs sm:text-sm font-semibold px-4 py-1.5 rounded-full backdrop-blur-md">
-                    <i class="fa-solid fa-scissors"></i> Curso 100% Práctico
-                </span>
-                <span class="inline-flex items-center gap-2 bg-slate-900/80 border border-slate-700/60 text-slate-200 text-xs sm:text-sm font-semibold px-4 py-1.5 rounded-full backdrop-blur-md">
-                    <i class="fa-solid fa-file-contract"></i> Respaldo Legal Vigente (RTN)
-                </span>
-            </div>
-
-            <h1 class="font-display font-black text-4xl sm:text-6xl md:text-7xl tracking-tight text-white max-w-4xl mx-auto uppercase leading-tight">
-                ACADEMIA DE BARBERÍA <span class="bg-clip-text text-transparent bg-logo-gradient text-glow">GIRO</span>
-            </h1>
-
-            <p class="mt-6 text-lg sm:text-xl text-slate-300 max-w-2xl mx-auto font-light leading-relaxed">
-                Aprende el arte profesional del <strong class="text-white font-semibold">Fade, Barba y Estilismo Masculino</strong> en Tegucigalpa. Formación personalizada con <strong class="text-amber-400 font-semibold">máximo 4 alumnos por grupo</strong>.
-            </p>
-
-            <div class="mt-10 flex flex-col sm:flex-row items-center justify-center gap-4">
-                <a href="https://wa.me/50492741775?text=Hola,%20deseo%20reservar%20mi%20cupo%20en%20la%20Academia%20GIRO" target="_blank" class="w-full sm:w-auto bg-giroYellow hover:bg-giroYellowHover text-black font-extrabold text-base px-8 py-4 rounded-xl shadow-[0_0_30px_rgba(241,196,15,0.3)] hover:shadow-[0_0_40px_rgba(241,196,15,0.5)] transition-all transform hover:-translate-y-1 flex items-center justify-center gap-3">
-                    <i class="fab fa-whatsapp text-xl"></i> Reservar Mi Cupo Ahora
-                </a>
-                <a href="#cursos" class="w-full sm:w-auto bg-darkCard/80 hover:bg-darkCard border border-slate-700 text-slate-200 font-semibold text-base px-8 py-4 rounded-xl transition-all flex items-center justify-center gap-2">
-                    Ver Planes y Cursos <i class="fa-solid fa-arrow-down text-sm text-amber-400"></i>
-                </a>
-            </div>
-
-            <div class="mt-16 grid grid-cols-2 md:grid-cols-4 gap-4 max-w-4xl mx-auto text-left">
-                <div class="bg-darkCard/60 border border-darkBorder p-4 rounded-xl yellow-accent-border backdrop-blur-sm">
-                    <div class="text-amber-400 font-display font-bold text-2xl mb-1">Flexibles</div>
-                    <div class="text-xs text-slate-400 font-medium">Planes a tu Medida</div>
-                </div>
-                <div class="bg-darkCard/60 border border-darkBorder p-4 rounded-xl yellow-accent-border backdrop-blur-sm">
-                    <div class="text-amber-400 font-display font-bold text-2xl mb-1">Máx. 4</div>
-                    <div class="text-xs text-slate-400 font-medium">Alumnos por Grupo</div>
-                </div>
-                <div class="bg-darkCard/60 border border-darkBorder p-4 rounded-xl yellow-accent-border backdrop-blur-sm">
-                    <div class="text-amber-400 font-display font-bold text-2xl mb-1">100% Real</div>
-                    <div class="text-xs text-slate-400 font-medium">Práctica en Modelos</div>
-                </div>
-                <div class="bg-darkCard/60 border border-darkBorder p-4 rounded-xl yellow-accent-border backdrop-blur-sm">
-                    <div class="text-amber-400 font-display font-bold text-2xl mb-1">Diploma</div>
-                    <div class="text-xs text-slate-400 font-medium">Oficial y Válido</div>
-                </div>
-            </div>
-
+        <!-- Available Time Slots -->
+        <div class="bg-white rounded-2xl p-4 border border-zinc-200 shadow-sm space-y-3">
+          <div class="flex items-center justify-between">
+            <h3 class="text-sm font-extrabold text-zinc-900">2. Horarios disponibles</h3>
+            <span id="slots-count-label" class="text-xs font-medium text-zinc-500"></span>
+          </div>
+          <div id="time-slots-grid" class="grid grid-cols-3 sm:grid-cols-4 gap-2.5">
+            <!-- Rendered dynamically -->
+          </div>
         </div>
-    </section>
+      </div>
 
-    <!-- SECTION 2: WHY CHOOSE GIRO -->
-    <section id="por-que-giro" class="py-20 bg-darkBg relative border-t border-darkBorder">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="text-center max-w-3xl mx-auto mb-16">
-                <h2 class="text-xs font-bold uppercase tracking-widest text-amber-400 mb-3">Ventaja Exclusiva</h2>
-                <h3 class="font-display font-black text-3xl sm:text-4xl text-white">¿Por qué capacitarte en la Academia GIRO?</h3>
-                <p class="mt-4 text-slate-400 text-base">A diferencia de escuelas masivas e impersonales, en GIRO te enseñamos la técnica real mano a mano, garantizando que salgas listo para trabajar o abrir tu propio negocio.</p>
-            </div>
-
-            <div class="grid md:grid-cols-3 gap-8">
-                <div class="bg-darkCard border border-darkBorder p-8 rounded-2xl yellow-accent-border transition-all card-border-glow group">
-                    <div class="w-14 h-14 rounded-xl bg-amber-400/10 border border-amber-400/20 text-amber-400 flex items-center justify-center text-2xl mb-6 group-hover:scale-110 transition-transform">
-                        <i class="fa-solid fa-user-group"></i>
-                    </div>
-                    <h4 class="font-display font-bold text-xl text-white mb-3">Atención 1 a 1 (Grupos Reducidos)</h4>
-                    <p class="text-slate-400 text-sm leading-relaxed">
-                        Limitamos los grupos a un <strong class="text-slate-200">máximo de 4 alumnos</strong>. El instructor estará a tu lado corrigiendo tu postura y técnica en cada minuto.
-                    </p>
-                </div>
-
-                <div class="bg-darkCard border border-darkBorder p-8 rounded-2xl yellow-accent-border transition-all card-border-glow group">
-                    <div class="w-14 h-14 rounded-xl bg-amber-400/10 border border-amber-400/20 text-amber-400 flex items-center justify-center text-2xl mb-6 group-hover:scale-110 transition-transform">
-                        <i class="fa-solid fa-graduation-cap"></i>
-                    </div>
-                    <h4 class="font-display font-bold text-xl text-white mb-3">Diploma con Respaldo Legal</h4>
-                    <p class="text-slate-400 text-sm leading-relaxed">
-                        Al finalizar recibes tu certificado oficial respaldado legalmente ante la SAR y la Alcaldía (AMDC), listo para presentar en cualquier barbería.
-                    </p>
-                </div>
-
-                <div class="bg-darkCard border border-darkBorder p-8 rounded-2xl yellow-accent-border transition-all card-border-glow group">
-                    <div class="w-14 h-14 rounded-xl bg-amber-400/10 border border-amber-400/20 text-amber-400 flex items-center justify-center text-2xl mb-6 group-hover:scale-110 transition-transform">
-                        <i class="fa-solid fa-scissors"></i>
-                    </div>
-                    <h4 class="font-display font-bold text-xl text-white mb-3">Práctica con Modelos Reales</h4>
-                    <p class="text-slate-400 text-sm leading-relaxed">
-                        Sin rodeos teóricos innecesarios. Desde el inicio entras en contacto con las herramientas y ejecutas desvanecidos (<em>Fades</em>) reales bajo supervisión profesional.
-                    </p>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- SECTION 3: NUESTROS CURSOS Y PLANES (3 MODALIDADES) -->
-    <section id="cursos" class="py-20 bg-darkCard/40 border-t border-darkBorder relative">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="text-center max-w-3xl mx-auto mb-16">
-                <h2 class="text-xs font-bold uppercase tracking-widest text-amber-400 mb-3">Nuestros Programas</h2>
-                <h3 class="font-display font-black text-3xl sm:text-5xl text-white mb-4">Elige el plan ideal para tu formación</h3>
-                <p class="text-slate-300 text-base">Selecciona la modalidad que mejor se adapte a tus metas profesionales y empieza a generar ingresos reales.</p>
-            </div>
-            
-            <div class="grid grid-cols-1 lg:grid-cols-3 gap-8 items-stretch max-w-6xl mx-auto">
-                
-                <!-- PLAN 1: CURSO DE 4 SEMANAS -->
-                <div class="bg-darkCard rounded-3xl p-8 border border-darkBorder flex flex-col justify-between transition-all duration-300 hover:border-amber-400/50">
-                    <div>
-                        <div class="text-amber-400 font-display font-bold text-xs uppercase tracking-wider mb-2">Nivel Inicial</div>
-                        <h4 class="text-2xl font-display font-black text-white mb-3">Curso Esencial</h4>
-                        <p class="text-slate-400 text-sm mb-6 leading-relaxed">Ideal para dar tus primeros pasos en la barbería y dominar técnicas básicas desde cero.</p>
-                        <div class="text-2xl font-display font-black text-white mb-6">4 Semanas</div>
-                        <ul class="space-y-3 text-slate-300 text-sm mb-8">
-                            <li class="flex items-center space-x-3"><i class="fa-solid fa-check text-amber-400"></i> <span>Duración de 4 semanas intensivas</span></li>
-                            <li class="flex items-center space-x-3"><i class="fa-solid fa-check text-amber-400"></i> <span>Prácticas supervisadas paso a paso</span></li>
-                            <li class="flex items-center space-x-3"><i class="fa-solid fa-check text-amber-400"></i> <span>Técnicas de corte iniciales y bases</span></li>
-                            <li class="flex items-center space-x-3"><i class="fa-solid fa-check text-amber-400"></i> <span>Acceso a modelos de práctica</span></li>
-                        </ul>
-                    </div>
-                    <a href="https://wa.me/50492741775?text=Hola,%20me%20interesa%20el%20curso%20de%204%20semanas%20en%20la%20Academia%20GIRO" target="_blank" class="w-full bg-slate-800 hover:bg-slate-700 text-white font-display font-bold py-3.5 px-4 rounded-xl transition text-center block">
-                        Elegir Plan
-                    </a>
-                </div>
-
-                <!-- PLAN 2: CURSO DE 4 MESES (DESTACADO) -->
-                <div class="bg-darkCard rounded-3xl p-8 border-2 border-amber-400 flex flex-col justify-between relative shadow-2xl shadow-amber-400/10 transform lg:-translate-y-2">
-                    <div class="absolute -top-4 left-1/2 transform -translate-x-1/2 bg-amber-400 text-black text-xs font-display font-bold py-1.5 px-4 rounded-full uppercase tracking-wider shadow-md">
-                        Más Popular
-                    </div>
-                    <div>
-                        <div class="text-amber-400 font-display font-bold text-xs uppercase tracking-wider mb-2">Programa Profesional</div>
-                        <h4 class="text-2xl font-display font-black text-white mb-3">Curso Completo</h4>
-                        <p class="text-slate-400 text-sm mb-6 leading-relaxed">Programa profesional completo para dominar desvanecidos avanzados, barbas y estilismo.</p>
-                        <div class="text-2xl font-display font-black text-white mb-6">4 Meses</div>
-                        <ul class="space-y-3 text-slate-300 text-sm mb-8">
-                            <li class="flex items-center space-x-3"><i class="fa-solid fa-check text-amber-400"></i> <span>Duración completa de 4 meses</span></li>
-                            <li class="flex items-center space-x-3"><i class="fa-solid fa-check text-amber-400"></i> <span>Dominio total de desvanecidos (Fades)</span></li>
-                            <li class="flex items-center space-x-3"><i class="fa-solid fa-check text-amber-400"></i> <span>Clases prácticas constantes con modelos reales</span></li>
-                            <li class="flex items-center space-x-3"><i class="fa-solid fa-check text-amber-400"></i> <span>Diploma físico oficial de la Academia GIRO</span></li>
-                        </ul>
-                    </div>
-                    <a href="https://wa.me/50492741775?text=Hola,%20me%20interesa%20el%20curso%20completo%20de%204%20meses%20en%20la%20Academia%20GIRO" target="_blank" class="w-full bg-giroYellow hover:bg-giroYellowHover text-black font-display font-bold py-3.5 px-4 rounded-xl transition text-center block shadow-lg shadow-amber-400/20">
-                        Inscribirme Ahora
-                    </a>
-                </div>
-
-                <!-- PLAN 3: CURSO DE 4 MESES + HERRAMIENTAS -->
-                <div class="bg-darkCard rounded-3xl p-8 border border-darkBorder flex flex-col justify-between transition-all duration-300 hover:border-amber-400/50">
-                    <div>
-                        <div class="text-amber-400 font-display font-bold text-xs uppercase tracking-wider mb-2">Paquete Completo</div>
-                        <h4 class="text-2xl font-display font-black text-white mb-3">Todo Pro + Herramientas</h4>
-                        <p class="text-slate-400 text-sm mb-6 leading-relaxed">El curso completo de 4 meses incluyendo tu propio kit completo de herramientas profesionales.</p>
-                        <div class="text-2xl font-display font-black text-white mb-6">4 Meses + Kit</div>
-                        <ul class="space-y-3 text-slate-300 text-sm mb-8">
-                            <li class="flex items-center space-x-3"><i class="fa-solid fa-check text-amber-400"></i> <span>Curso completo de 4 meses</span></li>
-                            <li class="flex items-center space-x-3"><i class="fa-solid fa-check text-amber-400"></i> <span>Máquina y tijeras profesionales incluidas</span></li>
-                            <li class="flex items-center space-x-3"><i class="fa-solid fa-check text-amber-400"></i> <span>Capa, accesorios y maletín de trabajo</span></li>
-                            <li class="flex items-center space-x-3"><i class="fa-solid fa-check text-amber-400"></i> <span>Diploma físico oficial incluido</span></li>
-                        </ul>
-                    </div>
-                    <a href="https://wa.me/50492741775?text=Hola,%20me%20interesa%20el%20paquete%20Todo%20Pro%20de%204%20meses%20con%20herramientas" target="_blank" class="w-full bg-slate-800 hover:bg-slate-700 text-white font-display font-bold py-3.5 px-4 rounded-xl transition text-center block">
-                        Elegir Paquete
-                    </a>
-                </div>
-
-            </div>
-        </div>
-    </section>
-
-    <!-- SECTION 4: HORARIOS Y SEDE -->
-    <section id="detalles" class="py-20 bg-darkBg border-t border-darkBorder">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="grid md:grid-cols-2 gap-12 items-center">
-                <div>
-                    <h2 class="text-xs font-bold uppercase tracking-widest text-amber-400 mb-3">Ubicación y Horarios</h2>
-                    <h3 class="font-display font-black text-3xl sm:text-4xl text-white mb-6">Aprende en la Capital</h3>
-                    <p class="text-slate-300 mb-8 leading-relaxed">
-                        Nuestras instalaciones están equipadas con estaciones de trabajo individuales, iluminación profesional y herramientas para garantizar un aprendizaje cómodo y seguro en Tegucigalpa.
-                    </p>
-
-                    <div class="space-y-4">
-                        <div class="flex items-start gap-4 p-4 bg-darkCard border border-darkBorder rounded-xl">
-                            <i class="fa-solid fa-location-dot text-amber-400 text-xl mt-1"></i>
-                            <div>
-                                <h5 class="font-bold text-white">Sede Tegucigalpa</h5>
-                                <p class="text-sm text-slate-400">Francisco Morazán, Honduras (Citas e inscripción previa por WhatsApp).</p>
-                            </div>
-                        </div>
-
-                        <div class="flex items-start gap-4 p-4 bg-darkCard border border-darkBorder rounded-xl">
-                            <i class="fa-solid fa-clock text-amber-400 text-xl mt-1"></i>
-                            <div>
-                                <h5 class="font-bold text-white">Horarios Flexibles</h5>
-                                <p class="text-sm text-slate-400">Jornadas matutinas, vespertinas y sabatinas disponibles según tu tiempo.</p>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="bg-darkCard border border-darkBorder p-8 rounded-3xl yellow-accent-border text-center shadow-2xl">
-                    <div class="w-16 h-16 rounded-full giro-logo-circle flex flex-col items-center justify-center p-1 mx-auto mb-4 text-center">
-                        <span class="font-display font-black text-sm tracking-tighter bg-clip-text text-transparent bg-logo-gradient logo-glow leading-none">GIRO</span>
-                        <span class="text-[5px] text-white tracking-tighter uppercase block font-medium mt-0.5">Experience the Turn</span>
-                    </div>
-                    <h4 class="font-display font-bold text-2xl text-white mb-2">Cupos Limitados por Mes</h4>
-                    <p class="text-sm text-slate-400 mb-6">Asegura tu lugar con anticipación en la próxima promoción de barberos profesionales.</p>
-                    <a href="https://wa.me/50492741775?text=Hola,%20quisiera%20consultar%20disponibilidad%20para%20los%20cursos%20de%20barbería" target="_blank" class="inline-flex items-center gap-2 bg-giroYellow hover:bg-giroYellowHover text-black font-extrabold px-6 py-3.5 rounded-xl transition-all shadow-[0_0_20px_rgba(241,196,15,0.3)]">
-                        <i class="fab fa-whatsapp text-lg"></i> Consultar Disponibilidad
-                    </a>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- SECTION 5: INSCRIPCIÓN / CTA FINAL -->
-    <section id="inscripcion" class="py-20 bg-gradient-to-b from-darkBg to-darkCard border-t border-darkBorder text-center">
-        <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
-            <h2 class="text-xs font-bold uppercase tracking-widest text-amber-400 mb-3">Empieza Tu Carrera</h2>
-            <h3 class="font-display font-black text-3xl sm:text-5xl text-white mb-6">¿Listo para dar el GIRO a tu vida profesional?</h3>
-            <p class="text-slate-300 mb-8 text-lg">
-                Reserva tu cupo hoy mismo directamente por WhatsApp y recibe asesoría personalizada sobre nuestros planes formativos.
-            </p>
-            
-            <a href="https://wa.me/50492741775?text=Hola,%20deseo%20inscribirme%20a%20la%20Academia%20de%20Barbería%20GIRO" target="_blank" class="inline-flex items-center justify-center gap-3 bg-giroYellow hover:bg-giroYellowHover text-black font-black text-lg px-10 py-5 rounded-2xl shadow-[0_0_30px_rgba(241,196,15,0.4)] transition-all transform hover:-translate-y-1">
-                <i class="fab fa-whatsapp text-2xl"></i> Hablar con un Asesor por WhatsApp
-            </a>
-        </div>
-    </section>
-
-    <!-- FOOTER -->
-    <footer class="py-12 bg-darkBg border-t border-darkBorder text-center">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col items-center justify-center gap-4">
-            <div class="flex items-center gap-2">
-                <div class="w-8 h-8 rounded-full giro-logo-circle flex flex-col items-center justify-center p-0.5 text-center">
-                    <span class="font-display font-black text-[9px] bg-clip-text text-transparent bg-logo-gradient logo-glow leading-none">GIRO</span>
-                </div>
-                <span class="font-display font-black text-lg text-white">ACADEMIA DE BARBERÍA</span>
-            </div>
-            <p class="text-xs text-slate-400">&copy; 2026 Academia de Barbería <span class="bg-clip-text text-transparent bg-logo-gradient font-bold">GIRO</span>. Tegucigalpa, Honduras. Todos los derechos reservados.</p>
-        </div>
-    </footer>
-
-    <!-- Mobile Menu Script -->
-    <script>
-        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
-        const mobileMenu = document.getElementById('mobileMenu');
-        const menuIcon = document.getElementById('menuIcon');
-        const mobileLinks = document.querySelectorAll('.mobile-link');
-
-        mobileMenuBtn.addEventListener('click', () => {
-            mobileMenu.classList.toggle('hidden');
-            if(mobileMenu.classList.contains('hidden')) {
-                menuIcon.classList.remove('fa-xmark');
-                menuIcon.classList.add('fa-bars');
-            } else {
-                menuIcon.classList.remove('fa-bars');
-                menuIcon.classList.add('fa-xmark');
-            }
-        });
-
-        mobileLinks.forEach(link => {
-            link.addEventListener('click', () => {
-                mobileMenu.classList.add('hidden');
-                menuIcon.classList.remove('fa-xmark');
-                menuIcon.classList.add('fa-bars');
-            });
-        });
-    </script>
-</body>
-</html>
+      <!-- STEP 3: CLIENT DETAILS & CONFIRMATION -->
+      <div id="client-step-3" class="hidden space-y-5 animate-fade">
+        <div class="flex items-center justify-
